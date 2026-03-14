@@ -1,1 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>飯店產業資料分析視覺化</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { background-color: #f8f9fa; padding-top: 50px; }
+        .chart-container { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 30px; }
+        h1 { color: #333; margin-bottom: 30px; }
+        .description { color: #666; font-size: 0.95rem; margin-top: 15px; border-left: 4px solid #007bff; padding-left: 15px; }
+    </style>
+</head>
+<body>
 
+<div class="container">
+    <h1 class="text-center">🏨 台灣各城市飯店產業分析儀表板</h1>
+    <p class="text-center text-muted">本報告根據近期旅遊業統計資料，分析各城市住宿容量與市場表現。</p>
+    <hr>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="chart-container">
+                <h3>各城市規模比較 (旅館家數與房間數)</h3>
+                <canvas id="scaleChart"></canvas>
+                <div class="description">
+                    <strong>圖表分析：</strong> 此圖展示了各城市的供給規模。通常一線城市（如台北、高雄）的房間總數會與旅館家數成正比，但也反映出大型連鎖飯店與小型民宿的佔比差異。
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="chart-container">
+                <h3>各城市平均住用率 (%)</h3>
+                <canvas id="occupancyChart"></canvas>
+                <div class="description">
+                    <strong>觀察重點：</strong> 住用率越高代表住宿需求越強勁。旅遊熱點城市在特定季節會有明顯峰值。
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="chart-container">
+                <h3>各城市平均房價 (TWD)</h3>
+                <canvas id="priceChart"></canvas>
+                <div class="description">
+                    <strong>數據解讀：</strong> 房價受城市消費水準與旅遊價值影響，此圖可快速看出各區位價格門檻。
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-12">
+            <div class="chart-container">
+                <h3>房價與住用率相關性分析</h3>
+                <div style="height: 400px; width: 100%;">
+                    <canvas id="scatterChart"></canvas>
+                </div>
+                <div class="description">
+                    <strong>關鍵發現：</strong> 散佈點若往右上方集中，代表該城市處於「高價且熱銷」的高成長階段；若往左下方集中，則需注意市場飽和或需求低迷。
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center my-5">
+        <p class="text-muted">數據來源：交通部觀光局統計資訊網 | 網頁製作：Your Name</p>
+    </footer>
+</div>
+
+<script>
+    // 這裡放入範例數據，你可以根據實際資料修改
+    const cities = ['台北', '台中', '台南', '高雄', '宜蘭', '花蓮'];
+    
+    // 1. 規模圖 (長條圖)
+    new Chart(document.getElementById('scaleChart'), {
+        type: 'bar',
+        data: {
+            labels: cities,
+            datasets: [{
+                label: '旅館家數',
+                data: [150, 120, 80, 110, 95, 85],
+                backgroundColor: 'rgba(54, 162, 235, 0.7)'
+            }, {
+                label: '房間總數 (百間)',
+                data: [200, 160, 100, 180, 130, 110],
+                backgroundColor: 'rgba(255, 99, 132, 0.7)'
+            }]
+        }
+    });
+
+    // 2. 住用率 (折線圖)
+    new Chart(document.getElementById('occupancyChart'), {
+        type: 'line',
+        data: {
+            labels: cities,
+            datasets: [{
+                label: '住用率 %',
+                data: [65, 58, 72, 60, 68, 55],
+                borderColor: '#4bc0c0',
+                tension: 0.3,
+                fill: true,
+                backgroundColor: 'rgba(75, 192, 192, 0.2)'
+            }]
+        }
+    });
+
+    // 3. 房價 (長條圖)
+    new Chart(document.getElementById('priceChart'), {
+        type: 'bar',
+        data: {
+            labels: cities,
+            datasets: [{
+                label: '平均房價',
+                data: [4500, 3200, 3800, 3100, 4200, 3500],
+                backgroundColor: '#ffce56'
+            }]
+        }
+    });
+
+    // 4. 相關性 (散佈圖)
+    new Chart(document.getElementById('scatterChart'), {
+        type: 'scatter',
+        data: {
+            datasets: [{
+                label: '城市數據點 (房價 vs 住用率)',
+                data: [
+                    {x: 4500, y: 65}, {x: 3200, y: 58}, {x: 3800, y: 72},
+                    {x: 3100, y: 60}, {x: 4200, y: 68}, {x: 3500, y: 55}
+                ],
+                backgroundColor: '#9966ff',
+                pointRadius: 8
+            }]
+        },
+        options: {
+            scales: {
+                x: { title: { display: true, text: '平均房價 (TWD)' } },
+                y: { title: { display: true, text: '住用率 (%)' } }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
